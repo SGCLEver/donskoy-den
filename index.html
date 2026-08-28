@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Донской перед вылетом</title>
+<meta name="description" content="Донской монастырь между музеем и аэропортом. Суббота, 29 августа 2026, 13:30 → 17:05.">
+<meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1816" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Донской">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<style>
+:root{
+  --bg:#F3F1EC;
+  --surface:#FBFAF7;
+  --surface-2:#EAE6DE;
+  --ink:#2B2723;
+  --muted:#7A7369;
+  --hair:#E1DCD3;
+  --hair-2:#D2CBC0;
+  --accent:#8A6A38;
+  --accent-bg:#F1E9DC;
+  --slate:#4C6B62;
+  --slate-bg:#E2EAE6;
+  --shadow:0 1px 2px rgba(43,39,35,.04),0 6px 18px rgba(43,39,35,.05);
+  --bar:rgba(243,241,236,.9);
+  --r:12px;
+  --f-head:"Iowan Old Style","Charter",Georgia,"Times New Roman",serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1816; --surface:#232019; --surface-2:#2C2822; --ink:#EDE8E0;
+    --muted:#9C948A; --hair:#3A342C; --hair-2:#4A4238; --accent:#C9A468;
+    --accent-bg:#2E2619; --slate:#8FB3A8; --slate-bg:#23302C;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.3);
+    --bar:rgba(26,24,22,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1A1816; --surface:#232019; --surface-2:#2C2822; --ink:#EDE8E0;
+  --muted:#9C948A; --hair:#3A342C; --hair-2:#4A4238; --accent:#C9A468;
+  --accent-bg:#2E2619; --slate:#8FB3A8; --slate-bg:#23302C;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.3);
+  --bar:rgba(26,24,22,.9);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--f-body);font-size:17px;line-height:1.58;
+  -webkit-font-smoothing:antialiased;overscroll-behavior-y:none;
+}
+.wrap{max-width:840px;margin:0 auto;padding:0 16px 120px}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:700;margin:0;text-wrap:balance}
+p{margin:0 0 13px}
+p:last-child{margin-bottom:0}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.micro{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- sticky bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:50;margin:0 -16px;
+  background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--hair);padding-top:env(safe-area-inset-top);
+}
+.bar-row{display:flex;align-items:center;gap:10px;padding:9px 16px;min-height:46px}
+.bar .clock{font-family:var(--f-mono);font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.pill{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;
+  background:var(--slate-bg);color:var(--slate);white-space:nowrap;line-height:1.45}
+.pill.warn{background:var(--accent-bg);color:var(--accent)}
+.pill.idle{background:var(--surface-2);color:var(--muted)}
+.bar .prog{margin-left:auto;display:flex;align-items:center;gap:8px}
+.bar .prog .txt{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{width:56px;height:5px;background:var(--surface-2);border-radius:99px;overflow:hidden;flex:none}
+.track i{display:block;height:100%;background:var(--slate);width:0;border-radius:99px;transition:width .3s ease}
+.navbtn{flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--hair-2);
+  background:var(--surface);color:var(--ink);border-radius:10px;font-size:15px;cursor:pointer;padding:0}
+.chips{display:none;gap:7px;padding:0 16px 11px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips.open{display:flex}
+.chips a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);background:var(--surface);
+  border:1px solid var(--hair-2);border-radius:999px;padding:6px 13px;white-space:nowrap}
+
+/* ---------- masthead ---------- */
+.masthead{padding:30px 0 26px}
+.kicker{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;line-height:1.6}
+h1{font-size:clamp(38px,9.5vw,64px);line-height:1.03;letter-spacing:-.015em}
+.dek{margin-top:15px;font-size:16.5px;color:var(--muted);max-width:60ch}
+.hardline{margin-top:20px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  border:1px solid var(--hair-2);background:var(--accent-bg);border-radius:var(--r);padding:12px 16px}
+.hardline .lab{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.hardline .val{font-family:var(--f-head);font-weight:700;font-size:19px}
+
+/* ---------- proportional strip ---------- */
+.stripwrap{overflow-x:auto;margin-top:24px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.strip{display:grid;min-width:580px;border:1px solid var(--hair-2);border-radius:var(--r);overflow:hidden}
+.strip-row{display:grid;grid-template-columns:25fr 25fr 90fr 20fr 45fr 10fr}
+.seg{border-right:1px solid var(--hair);padding:10px 9px 11px;background:var(--surface)}
+.seg:last-child{border-right:none}
+.seg.key{background:var(--slate-bg)}
+.seg.pause{background:var(--surface-2)}
+.seg .t{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);display:block}
+.seg .n{font-family:var(--f-head);font-weight:700;font-size:15px;display:block;margin-top:3px;line-height:1.16}
+.striplegend{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.6}
+
+/* ---------- live panel ---------- */
+.live{margin-top:22px;border:1px solid var(--hair);background:var(--surface);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:17px 18px 16px}
+.live .lbl{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);display:block;margin-bottom:8px}
+.live .big{font-family:var(--f-head);font-size:23px;line-height:1.2;font-weight:700}
+.live .exp{color:var(--muted);font-size:15px;margin-top:7px}
+.miles{margin-top:15px;border-top:1px solid var(--hair);padding-top:12px;display:grid;gap:8px}
+.mile{display:flex;gap:11px;align-items:baseline;font-size:14.5px}
+.mile .mt{font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);flex:none;width:46px}
+.mile .md{color:var(--muted);flex:1}
+.mile .ms{font-family:var(--f-mono);font-size:11.5px;color:var(--slate);flex:none}
+.mile.hard .md{color:var(--ink)}
+.mile.past{opacity:.5}
+.mile.past .ms{color:var(--muted)}
+.rehearse{margin-top:12px;font-size:12.5px;color:var(--muted);font-style:italic}
+
+/* ---------- section heads ---------- */
+section{padding-top:46px;scroll-margin-top:64px}
+.sh{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--hair-2);padding-bottom:9px;margin-bottom:22px}
+.sh h2{font-size:26px;letter-spacing:-.01em;line-height:1.15}
+.sh .meta{margin-left:auto;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.subprog{display:flex;align-items:center;gap:9px;margin:-8px 0 18px;
+  font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.subprog .track{width:80px}
+
+/* ---------- checkbox ---------- */
+.tick{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:38px;height:38px;margin:-7px 0 -7px -8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tick input{position:absolute;opacity:0;width:38px;height:38px;margin:0;cursor:pointer}
+.tick i{width:23px;height:23px;border:1.5px solid var(--hair-2);border-radius:7px;background:var(--bg);
+  display:grid;place-items:center;transition:background .15s ease,border-color .15s ease}
+.tick i::after{content:"";width:11px;height:6px;border-left:2px solid var(--surface);border-bottom:2px solid var(--surface);
+  transform:rotate(-45deg) scale(.4);opacity:0;transition:opacity .15s ease,transform .15s ease;margin-top:-3px}
+.tick input:checked + i{background:var(--slate);border-color:var(--slate)}
+.tick input:checked + i::after{opacity:1;transform:rotate(-45deg) scale(1)}
+.tick input:focus-visible + i{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- dossier cards ---------- */
+.dossier{display:grid;gap:16px}
+.dcard{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden}
+.dcard.is-now{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg),var(--shadow)}
+.dcard.done{background:var(--bg);box-shadow:none}
+.dhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  padding:13px 17px;border-bottom:1px solid var(--hair);background:var(--surface-2)}
+.dcard.done .dhead{background:transparent}
+.dhead .num{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);flex:none}
+.dhead .ttl{font-family:var(--f-head);font-weight:700;font-size:20px;line-height:1.15;flex:1 1 60%;min-width:0}
+.dcard.done .dhead .ttl{color:var(--muted)}
+.dhead .clock{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap;color:var(--muted);margin-left:auto}
+.stamp{font-family:var(--f-mono);font-size:11px;color:var(--slate);white-space:nowrap}
+.nowtag{display:none;font-family:var(--f-mono);font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);padding:10px 17px 0}
+.dcard.is-now .nowtag{display:block}
+.dbody{padding:16px 18px 18px}
+.dbody .where{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);margin-bottom:12px;line-height:1.6}
+.dbody h4{font-family:var(--f-body);font-size:12.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--accent);margin:17px 0 6px}
+.dbody .gist{font-size:16.5px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.btn{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);background:var(--bg);
+  border:1px solid var(--hair-2);border-radius:10px;padding:8px 14px;display:inline-flex;
+  align-items:center;gap:6px;min-height:38px;box-sizing:border-box}
+.btn:active{background:var(--surface-2)}
+.btn .pin{color:var(--accent);font-size:11px}
+details.more,details.note{margin-top:14px;border-top:1px solid var(--hair);padding-top:11px}
+details.more > summary,details.note > summary{
+  list-style:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--accent);
+  display:flex;align-items:center;gap:8px;padding:5px 0;-webkit-tap-highlight-color:transparent}
+details > summary::-webkit-details-marker{display:none}
+details.more > summary::after,details.note > summary::after{
+  content:"+";margin-left:auto;font-family:var(--f-mono);font-size:16px;font-weight:400;color:var(--muted)}
+details[open].more > summary::after,details[open].note > summary::after{content:"−"}
+details.more .body{padding-top:6px}
+details.more .body p{font-size:16px}
+textarea{width:100%;min-height:74px;margin-top:6px;padding:11px 12px;font:inherit;font-size:15.5px;
+  background:var(--bg);color:var(--ink);border:1px solid var(--hair-2);border-radius:10px;resize:vertical}
+
+/* ---------- building list ---------- */
+.blds{display:grid;gap:10px}
+.bld{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:14px 16px 15px;box-shadow:var(--shadow)}
+.bld.done{background:var(--bg);box-shadow:none}
+.btop{display:flex;gap:9px;align-items:flex-start}
+.bld .nm{font-family:var(--f-head);font-weight:700;font-size:19px;line-height:1.16;flex:1}
+.bld.done .nm{color:var(--muted)}
+.bld .yr{font-family:var(--f-mono);font-size:11.5px;color:var(--slate);display:block;margin:6px 0 0 30px;line-height:1.5}
+.bld .bbody{margin-left:30px}
+.bld .txt{font-size:16px;margin-top:8px}
+
+/* ---------- names grid ---------- */
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}
+.nm-cell{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);
+  padding:14px 16px 15px;box-shadow:var(--shadow)}
+.nm-cell.done{background:var(--bg);box-shadow:none}
+.nm-top{display:flex;gap:9px;align-items:flex-start}
+.nm-cell .who{font-family:var(--f-head);font-weight:700;font-size:18px;line-height:1.18;flex:1}
+.nm-cell.done .who{color:var(--muted)}
+.nm-cell .yrs{font-family:var(--f-mono);font-size:10.5px;color:var(--slate);display:block;margin:5px 0 7px 30px;line-height:1.5}
+.nm-cell .why{font-size:15px;line-height:1.5;display:block;margin-left:30px}
+.nm-cell.pri{background:var(--accent-bg);border-color:var(--hair-2)}
+.nm-cell.pri.done{background:var(--bg)}
+.nm-cell.pri .who{color:var(--accent)}
+.nm-cell.pri.done .who{color:var(--muted)}
+.blocklbl{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--accent);margin:28px 0 12px}
+
+/* ---------- threads ---------- */
+.thread{border-left:2px solid var(--slate);padding:2px 0 2px 18px;margin-bottom:22px}
+.thread h3{font-size:20px;line-height:1.2;margin-bottom:6px}
+.thread p{font-size:16px}
+
+/* ---------- checklist ---------- */
+.rows{display:grid;gap:10px}
+.rowitem{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);
+  padding:13px 15px 14px;display:flex;gap:9px;align-items:flex-start;box-shadow:var(--shadow)}
+.rowitem.done{background:var(--bg);box-shadow:none}
+.rowitem .rv{font-size:16px;flex:1}
+.rowitem .rv b.k{display:block;font-family:var(--f-head);font-size:17px;color:var(--ink);margin-bottom:3px;font-weight:700}
+.rowitem.done .rv b.k{color:var(--muted)}
+.plan{display:grid;gap:10px}
+.pl{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:13px 15px 14px;
+  display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline;box-shadow:var(--shadow)}
+.pl .k{font-family:var(--f-mono);font-size:13px;color:var(--accent);line-height:1.4}
+.pl .v{font-size:16px}
+@media(max-width:600px){.pl{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- alert ---------- */
+.alert{border:1px solid var(--hair-2);border-radius:var(--r);padding:16px 18px;background:var(--accent-bg);margin-top:22px}
+.alert .lb{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--accent);display:block;margin-bottom:6px}
+.alert p{font-size:16px}
+
+.srcs{font-size:14px;color:var(--muted);line-height:2}
+.srcs a{color:var(--muted);text-decoration-color:var(--hair-2)}
+.reset{margin-top:20px;background:none;border:1px solid var(--hair-2);border-radius:10px;color:var(--muted);
+  font:inherit;font-size:14px;padding:11px 14px;cursor:pointer;width:100%}
+.reset:active{background:var(--surface-2)}
+
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--hair-2);
+  font-family:var(--f-mono);font-size:11px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media print{.bar,.acts,.reset,.tick{display:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="bar">
+    <div class="bar-row">
+      <span class="clock" id="clock">--:--</span>
+      <span class="pill idle" id="status">загрузка</span>
+      <span class="prog">
+        <span class="track"><i id="ptrack"></i></span>
+        <span class="txt" id="ptext">0/5</span>
+      </span>
+      <button class="navbtn" id="navbtn" aria-label="Разделы">☰</button>
+    </div>
+    <nav class="chips" id="chips">
+      <a href="#now">Сейчас</a>
+      <a href="#course">Ход дня</a>
+      <a href="#monastery">Монастырь</a>
+      <a href="#necropolis">Некрополь</a>
+      <a href="#threads">Сюжеты</a>
+      <a href="#kit">Чеклист</a>
+      <a href="#planb">План Б</a>
+    </nav>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">Суббота, 29 августа 2026 · Москва · день отъезда</div>
+    <h1>Донской перед вылетом</h1>
+    <p class="dek">Три с половиной часа между музеем и аэропортом, вложенные в монастырь, куда за последние двадцать пять лет привезли обратно почти всю русскую эмиграцию. И в некрополь, где до этого полтора века хоронили тех, кто никуда не уезжал.</p>
+
+    <div class="hardline">
+      <span class="lab">жёсткий дедлайн</span>
+      <span class="val">17:05 выезд в Шереметьево</span>
+    </div>
+
+    <div class="stripwrap">
+      <div class="strip">
+        <div class="strip-row">
+          <div class="seg"><span class="t">13:30</span><span class="n">Перекус</span></div>
+          <div class="seg pause"><span class="t">13:55</span><span class="n">Такси</span></div>
+          <div class="seg key"><span class="t">14:20</span><span class="n">Донской монастырь</span></div>
+          <div class="seg pause"><span class="t">15:50</span><span class="n">Такси</span></div>
+          <div class="seg"><span class="t">16:10</span><span class="n">Обед</span></div>
+          <div class="seg pause"><span class="t">16:55</span><span class="n">Вещи</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="striplegend">Ширина блока пропорциональна времени. Всего 3 ч 35 мин от выхода из музея до посадки в машину.</div>
+  </header>
+
+  <section id="now">
+    <div class="sh"><h2>Сейчас</h2><span class="meta">живой хронометр</span></div>
+
+    <div class="live">
+      <span class="lbl">По плану в это время</span>
+      <div class="big" id="nowStop">—</div>
+      <div class="exp" id="nowExp">Отмечай точки галочками — страница запомнит время и посчитает отставание.</div>
+
+      <div class="miles" id="miles">
+        <div class="mile" data-mt="14:20"><span class="mt">14:20</span><span class="md">входишь в западные ворота монастыря</span><span class="ms"></span></div>
+        <div class="mile" data-mt="15:50"><span class="mt">15:50</span><span class="md">выходишь к машине с Донской площади</span><span class="ms"></span></div>
+        <div class="mile hard" data-mt="17:05"><span class="mt">17:05</span><span class="md">выезд в Шереметьево — двигать нельзя</span><span class="ms"></span></div>
+      </div>
+      <div class="rehearse" id="rehearse" hidden>Сегодня не 29 августа — хронометр работает в режиме репетиции, по часам.</div>
+    </div>
+
+    <div class="alert">
+      <span class="lb">Где запас</span>
+      <p>Запас лежит внутри монастыря: девяносто минут — это двадцать на ансамбль, пятьдесят пять на некрополь и пятнадцать в резерве. Если к <b>15:50</b> ты ещё в некрополе, режь резерв и уходи: дорога до отеля и обед сжимаются плохо, а 17:05 не двигается вообще.</p>
+    </div>
+  </section>
+
+  <section id="course">
+    <div class="sh"><h2>Ход дня</h2><span class="meta">13:30 → 17:05</span></div>
+    <div class="subprog"><span class="track"><i id="strack"></i></span><span id="stext">0 из 5</span></div>
+
+    <div class="dossier">
+
+      <article class="dcard" id="s1" data-plan="13:30">
+        <div class="nowtag">сейчас здесь</div>
+        <div class="dhead">
+          <label class="tick"><input type="checkbox" class="st" data-id="s1"><i></i></label>
+          <span class="num">01</span>
+          <span class="ttl">Выход из ГМИИ и перекус</span>
+          <span class="clock">13:30 → 13:55</span>
+          <span class="stamp" data-stamp="s1"></span>
+        </div>
+        <div class="dbody">
+          <div class="where">Волхонка, 12 · кафе в Главном здании либо в Галерее искусства стран Европы и Америки (Волхонка, 14)</div>
+          <p class="gist">Ешь в музейном кафе, не выходя на улицу, и там же вызывай такси на 13:55.</p>
+          <div class="acts">
+            <a class="btn ya" data-q="Москва, улица Волхонка, 12" target="_blank" rel="noopener"><span class="pin">◆</span> Яндекс</a>
+            <a class="btn gis" data-q="Москва, улица Волхонка, 12" target="_blank" rel="noopener"><span class="pin">◆</span> 2ГИС</a>
+          </div>
+          <details class="more">
+            <summary>Комментарий</summary>
+            <div class="body">
+              <p>Перекусываешь в музейном кафе, не выходя на улицу. Это экономит минут пятнадцать против поиска места на Волхонке, где в субботу днём везде очередь. Что-то лёгкое: полноценно ты поешь в отеле в 16:10.</p>
+              <p>Пока сидишь, вызывай такси на 13:55, чтобы машина уже стояла у выхода. Волхонка узкая, водители часто ждут за углом на Малом Знаменском или Колымажном.</p>
+              <h4>Одна вещь перед выходом</h4>
+              <p>Выйдя из музея, посмотри направо, в сторону Храма Христа Спасителя. До него отсюда метров четыреста. Держи его в голове: через полтора часа ты будешь стоять у подлинных горельефов взорванного собора, вмонтированных в монастырскую стену. Утро у тебя прошло среди гипсовых слепков античности, день пройдёт среди настоящих обломков.</p>
+            </div>
+          </details>
+          <details class="note"><summary>Заметка</summary><textarea data-note="s1" placeholder="что заметил, что сфотографировал"></textarea></details>
+        </div>
+      </article>
+
+      <article class="dcard" id="s2" data-plan="13:55">
+        <div class="nowtag">сейчас здесь</div>
+        <div class="dhead">
+          <label class="tick"><input type="checkbox" class="st" data-id="s2"><i></i></label>
+          <span class="num">02</span>
+          <span class="ttl">Такси на Донскую</span>
+          <span class="clock">13:55 → 14:20</span>
+          <span class="stamp" data-stamp="s2"></span>
+        </div>
+        <div class="dbody">
+          <div class="where">Волхонка, 12 → Донская площадь, 1 · около 6 км</div>
+          <p class="gist">Проси высадить у <b>западных ворот</b> на Донской площади, под колокольней: с них монастырь читается правильно.</p>
+          <div class="acts">
+            <a class="btn ya" data-q="Москва, Донская площадь, 1" target="_blank" rel="noopener"><span class="pin">◆</span> Яндекс</a>
+            <a class="btn gis" data-q="Москва, Донская площадь, 1" target="_blank" rel="noopener"><span class="pin">◆</span> 2ГИС</a>
+          </div>
+          <details class="more">
+            <summary>Комментарий</summary>
+            <div class="body">
+              <p>Маршрут идёт через Большой Каменный мост, Якиманку и Ленинский проспект. В свободном потоке пятнадцать минут, в субботу днём закладывай двадцать плюс пять на подачу.</p>
+              <p>Проси высадить у западных ворот на Донской площади, под колокольней. Это парадный вход, и с него монастырь читается правильно: ты входишь под барочной колокольней и сразу видишь Большой собор в центре двора.</p>
+            </div>
+          </details>
+          <details class="note"><summary>Заметка</summary><textarea data-note="s2" placeholder="номер машины, время подачи"></textarea></details>
+        </div>
+      </article>
+
+      <article class="dcard" id="s3" data-plan="14:20">
+        <div class="nowtag">сейчас здесь</div>
+        <div class="dhead">
+          <label class="tick"><input type="checkbox" class="st" data-id="s3"><i></i></label>
+          <span class="num">03</span>
+          <span class="ttl">Донской монастырь</span>
+          <span class="clock">14:20 → 15:50</span>
+          <span class="stamp" data-stamp="s3"></span>
+        </div>
+        <div class="dbody">
+          <div class="where">Донская площадь, 1-3 · территория открыта примерно с 6:00 до 21:00, вход свободный</div>
+          <p class="gist">Девяносто минут: двадцать на ансамбль и соборы, пятьдесят пять на некрополь и горельефы, пятнадцать в резерве. Некрополь тут главное, и это не тот случай, когда его можно осмотреть попутно.</p>
+          <div class="acts">
+            <a class="btn ya" data-q="Москва, Донская площадь, 1-3, Донской монастырь" target="_blank" rel="noopener"><span class="pin">◆</span> Яндекс</a>
+            <a class="btn gis" data-q="Москва, Донская площадь, 1, Донской монастырь" target="_blank" rel="noopener"><span class="pin">◆</span> 2ГИС</a>
+            <a class="btn" href="#monastery">Обход →</a>
+            <a class="btn" href="#necropolis">Некрополь →</a>
+          </div>
+          <details class="note"><summary>Заметка</summary><textarea data-note="s3" placeholder="что нашёл, чего не нашёл"></textarea></details>
+        </div>
+      </article>
+
+      <article class="dcard" id="s4" data-plan="15:50">
+        <div class="nowtag">сейчас здесь</div>
+        <div class="dhead">
+          <label class="tick"><input type="checkbox" class="st" data-id="s4"><i></i></label>
+          <span class="num">04</span>
+          <span class="ttl">Обед в отеле и вещи</span>
+          <span class="clock">15:50 → 17:05</span>
+          <span class="stamp" data-stamp="s4"></span>
+        </div>
+        <div class="dbody">
+          <div class="where">Такси до Зубовской площади, 3 стр. 1 · около 5 км, 15-20 минут</div>
+          <p class="gist">16:10 садишься есть, 16:55 забираешь вещи, 17:05 выезд. Сорок пять минут на обед — этого хватает без гонки.</p>
+          <div class="acts">
+            <a class="btn ya" data-q="Москва, Зубовская площадь, 3с1" target="_blank" rel="noopener"><span class="pin">◆</span> Яндекс</a>
+            <a class="btn gis" data-q="Москва, Зубовская площадь, 3с1" target="_blank" rel="noopener"><span class="pin">◆</span> 2ГИС</a>
+          </div>
+          <details class="more">
+            <summary>Комментарий</summary>
+            <div class="body">
+              <h4>Позвони из машины</h4>
+              <p>Теперь это не обязательное условие, а просто способ не тратить время на меню: из такси набери отель, скажи, что будешь в 16:10, и попроси принять заказ заранее. С сорока пятью минутами обед укладывается и без звонка, но запас лучше держать на своей стороне.</p>
+              <h4>Порядок</h4>
+              <p>16:10 садишься есть. 16:55 забираешь вещи с ресепшена. 17:05 выезд. Если вещи сданы в камеру хранения ещё утром, перед музеем, этот кусок занимает пять минут, а не двадцать.</p>
+            </div>
+          </details>
+          <details class="note"><summary>Заметка</summary><textarea data-note="s4" placeholder="заказ, номер брони"></textarea></details>
+        </div>
+      </article>
+
+      <article class="dcard" id="s5" data-plan="17:05">
+        <div class="nowtag">сейчас здесь</div>
+        <div class="dhead">
+          <label class="tick"><input type="checkbox" class="st" data-id="s5"><i></i></label>
+          <span class="num">05</span>
+          <span class="ttl">В Шереметьево</span>
+          <span class="clock">17:05 →</span>
+          <span class="stamp" data-stamp="s5"></span>
+        </div>
+        <div class="dbody">
+          <div class="where">Зубовская площадь → SVO, около 35 км по Садовому и Ленинградскому шоссе</div>
+          <p class="gist">Закладывай <b>от 50 минут до полутора часов</b>: в аэропорту ты между 18:00 и 18:35. Для рейса после 20:30 этого хватает с запасом.</p>
+          <div class="acts">
+            <a class="btn ya" data-q="Аэропорт Шереметьево" target="_blank" rel="noopener"><span class="pin">◆</span> Яндекс</a>
+            <a class="btn gis" data-q="Аэропорт Шереметьево" target="_blank" rel="noopener"><span class="pin">◆</span> 2ГИС</a>
+          </div>
+          <details class="more">
+            <summary>Запасной вариант, если стоит глухо</summary>
+            <div class="body">
+              <p>Субботним вечером Ленинградка идёт неравномерно. Для рейса раньше 20:30 надо сдвигать весь день на час.</p>
+              <p>Аэроэкспресс с Белорусского вокзала: 35 минут до терминала, отправление примерно каждые полчаса, пробки на него не влияют. От Зубовской до Белорусской метро около 15-18 минут через Парк культуры и кольцевую. Итого примерно час, но час предсказуемый.</p>
+            </div>
+          </details>
+          <details class="note"><summary>Заметка</summary><textarea data-note="s5" placeholder="рейс, выход, время"></textarea></details>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="monastery">
+    <div class="sh"><h2>Донской монастырь</h2><span class="meta">14:20 → 15:50 · 90 минут</span></div>
+    <div class="subprog"><span class="track"><i id="btrack"></i></span><span id="btext">0 из 7</span></div>
+
+    <details class="more" style="border-top:none;padding:2px 17px 4px;margin:0 0 20px;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);box-shadow:var(--shadow)">
+      <summary>Откуда он взялся</summary>
+      <div class="body" style="padding-bottom:14px">
+        <p>Монастырь основан в 1591 году царём Фёдором Иоанновичем на месте, где стоял русский лагерь во время последнего набега крымцев на Москву. Хан Казы-Гирей подошёл к городу, простоял ночь и утром ушёл, не приняв боя. Победу приписали Донской иконе Богородицы, той самой, что по преданию была с Дмитрием Донским на Куликовом поле. На месте походной церкви поставили монастырь.</p>
+        <p>Как и Новодевичий, Донской был звеном южного оборонительного кольца Москвы. Дальше его история разошлась с новодевичьей: если тот стал женским царским монастырём и местом заточения, то Донской стал главным аристократическим кладбищем города и, в XX веке, местом, куда свозили обломки уничтоженной Москвы.</p>
+      </div>
+    </details>
+
+    <div class="alert" style="margin-top:0">
+      <span class="lb">Про икону</span>
+      <p>Подлинной Донской иконы в монастыре нет: она хранится в Третьяковской галерее и приносится сюда один раз в год, на престольный праздник 1 сентября. Ты приезжаешь за три дня до этого, так что увидишь список. Зато к празднику монастырь будет уже прибран и украшен.</p>
+    </div>
+
+    <h3 style="font-size:21px;margin:34px 0 4px">Ансамбль, в порядке обхода</h3>
+    <p style="color:var(--muted);font-size:14.5px;margin-bottom:16px">От западных ворот по часовой стрелке. Двадцать минут.</p>
+
+    <div class="blds">
+      <div class="bld" id="b1">
+        <div class="btop">
+          <label class="tick"><input type="checkbox" class="bl" data-id="b1"><i></i></label>
+          <span class="nm">Колокольня над западными воротами</span>
+        </div>
+        <span class="yr">1730–1753</span>
+        <div class="bbody">
+          <details class="more" style="border-top:none;padding-top:4px">
+            <summary>Что смотреть</summary>
+            <div class="body"><p class="txt">Церковь преподобных Захарии и Елизаветы на воротах, под ней ты входишь. Строили долго и с переменой архитекторов, закончил Алексей Евлашев. Это уже не нарышкинское барокко XVII века, а елизаветинское, более пышное и итальянское по духу. Хорошая точка отсчёта: за одну минуту ты проходишь из XVIII века в XVI.</p></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="bld" id="b2">
+        <div class="btop">
+          <label class="tick"><input type="checkbox" class="bl" data-id="b2"><i></i></label>
+          <span class="nm">Большой собор</span>
+        </div>
+        <span class="yr">1684–1698</span>
+        <div class="bbody">
+          <details class="more" style="border-top:none;padding-top:4px">
+            <summary>Что смотреть</summary>
+            <div class="body"><p class="txt">Строился по воле царевны Екатерины Алексеевны, сестры Петра I, и это важная деталь: в те же годы её сестра Софья перестраивала Новодевичий. Две царевны почти одновременно переписывали архитектуру двух главных монастырей Москвы. Собор крестообразный в плане, пятиглавый, с ярусами башенок. Внутри семиярусный резной иконостас конца XVII века, один из самых полных сохранившихся.</p></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="bld" id="b3">
+        <div class="btop">
+          <label class="tick"><input type="checkbox" class="bl" data-id="b3"><i></i></label>
+          <span class="nm">Малый собор</span>
+        </div>
+        <span class="yr">1591–1593</span>
+        <div class="bbody">
+          <details class="more" style="border-top:none;padding-top:4px">
+            <summary>Что смотреть</summary>
+            <div class="body"><p class="txt">Первая постройка монастыря, приписывается Фёдору Коню, тому самому, кто строил Смоленскую крепость и стену Белого города. Скромный одноглавый храм с горкой кокошников, рядом с Большим собором выглядит совсем небольшим. Здесь с 1946 года варят миро для всей Русской церкви: это единственное место в стране, где совершается мироварение.</p></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="bld" id="b4">
+        <div class="btop">
+          <label class="tick"><input type="checkbox" class="bl" data-id="b4"><i></i></label>
+          <span class="nm">Могила патриарха Тихона</span>
+        </div>
+        <span class="yr">1925 / 1992 · в Малом соборе</span>
+        <div class="bbody">
+          <details class="more" style="border-top:none;padding-top:4px">
+            <summary>Что смотреть</summary>
+            <div class="body"><p class="txt">Тихон, первый патриарх после двухсотлетнего перерыва, провёл в Донском последние годы под домашним арестом и умер в 1925 году. Место погребения было потеряно, считалось, что мощи уничтожены. В 1991 году в соборе случился пожар, при разборе завалов вскрыли пол, и в феврале 1992 года мощи нашли на прежнем месте, нетронутыми.</p></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="bld" id="b5">
+        <div class="btop">
+          <label class="tick"><input type="checkbox" class="bl" data-id="b5"><i></i></label>
+          <span class="nm">Стены и двенадцать башен</span>
+        </div>
+        <span class="yr">1686–1711</span>
+        <div class="bbody">
+          <details class="more" style="border-top:none;padding-top:4px">
+            <summary>Что смотреть</summary>
+            <div class="body"><p class="txt">Крепостная ограда конца XVII века с круглыми угловыми башнями и ажурными зубцами, тот же приём, что в Новодевичьем: оборонительное сооружение, отделанное как декоративное. Над северными воротами Тихвинская надвратная церковь, 1713–1714 годов.</p></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="bld" id="b6">
+        <div class="btop">
+          <label class="tick"><input type="checkbox" class="bl" data-id="b6"><i></i></label>
+          <span class="nm">Храмы-усыпальницы</span>
+        </div>
+        <span class="yr">конец XVIII – XIX век</span>
+        <div class="bbody">
+          <details class="more" style="border-top:none;padding-top:4px">
+            <summary>Что смотреть</summary>
+            <div class="body"><p class="txt">По территории разбросаны небольшие церкви, построенные богатыми родами над своими семейными склепами: Александра Свирского (усыпальница Зубовых, ротонда 1798 года), Михаила Архангела (усыпальница Голицыных), Иоанна Златоуста, Иоанна Лествичника. Это редкая для Москвы концентрация частных усыпальниц в одном месте.</p></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="bld" id="b7">
+        <div class="btop">
+          <label class="tick"><input type="checkbox" class="bl" data-id="b7"><i></i></label>
+          <span class="nm">Горельефы Храма Христа Спасителя</span>
+        </div>
+        <span class="yr">1847–1860-е / привезены в 1930-е · не резать</span>
+        <div class="bbody">
+          <details class="more" style="border-top:none;padding-top:4px">
+            <summary>Что смотреть · и где искать</summary>
+            <div class="body"><p class="txt">Вмонтированы в монастырскую стену в дальней от западного входа части, поэтому большинство посетителей до них не доходит. Это подлинные мраморные горельефы с фасадов взорванного в 1931 году собора, работы Александра Логановского и Николая Рамазанова. Сюжеты: Дмитрий Донской у Сергия Радонежского перед Куликовской битвой, встреча Давида после победы над Голиафом, Авраам и Мелхиседек, святой Георгий. Спасал их Алексей Щусев, пользуясь своим положением: в 1930-е в Донском разместили филиал Музея архитектуры, куда свозили фрагменты сносимой Москвы.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="necropolis">
+    <div class="sh"><h2>Некрополь</h2><span class="meta">55 минут · главное в дне</span></div>
+    <div class="subprog"><span class="track"><i id="ntrack"></i></span><span id="ntext">0 из 16</span></div>
+
+    <p>Два гектара, больше трёх с половиной тысяч надгробий. Кладбище выросло после чумного бунта 1771 года, когда Сенат запретил хоронить при городских церквах, и на полвека стало самым аристократическим некрополем Москвы. Одних Голицыных здесь около сотни могил, рядом Долгоруковы, Волконские, Нарышкины. Надгробия делали Мартос, Гордеев, Витали, Демут-Малиновский, так что это ещё и выставка русской мемориальной скульптуры под открытым небом.</p>
+    <p style="margin-top:12px">Ниже разбито на два блока: сначала то, ради чего сюда едут сегодня, потом старая часть.</p>
+
+    <p class="blocklbl">Возвращённые · восточная часть некрополя</p>
+    <div class="names">
+      <div class="nm-cell pri" id="n1">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n1"><i></i></label><span class="who">Александр Солженицын</span></div>
+        <span class="yrs">1918–2008 · похоронен здесь</span>
+        <span class="why">Место выбрал сам, задолго до смерти. Он хотел лежать рядом с теми, кого сам же вернул в русское сознание, и в итоге лёг в двух шагах от Деникина и Ильина.</span>
+      </div>
+      <div class="nm-cell pri" id="n2">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n2"><i></i></label><span class="who">Антон Деникин</span></div>
+        <span class="yrs">1872–1947 · перезахоронен в 2005</span>
+        <span class="why">Умер в Мичигане, полвека пролежал в Америке. Прах перевезли в Москву вместе с прахом Ильина, одной церемонией.</span>
+      </div>
+      <div class="nm-cell pri" id="n3">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n3"><i></i></label><span class="who">Иван Ильин</span></div>
+        <span class="yrs">1883–1954 · перезахоронен в 2005</span>
+        <span class="why">Философ, высланный на «философском пароходе» в 1922 году, умер под Цюрихом. Вернулся в ту же страну, из которой его выслали, через восемьдесят три года.</span>
+      </div>
+      <div class="nm-cell pri" id="n4">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n4"><i></i></label><span class="who">Иван Шмелёв</span></div>
+        <span class="yrs">1873–1950 · перезахоронен в 2000</span>
+        <span class="why">Автор «Лета Господня», умер под Парижем. Первый из этой череды возвращений, с него всё началось.</span>
+      </div>
+      <div class="nm-cell pri" id="n5">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n5"><i></i></label><span class="who">Владимир Каппель</span></div>
+        <span class="yrs">1883–1920 · перезахоронен в 2007</span>
+        <span class="why">Белый генерал, умерший в Сибирском Ледяном походе. Его прах привезли из Харбина, с русского кладбища, которое китайские власти к тому времени почти уничтожили.</span>
+      </div>
+    </div>
+
+    <p class="blocklbl">Старый некрополь · XVIII–XIX век</p>
+    <div class="names">
+      <div class="nm-cell" id="n6">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n6"><i></i></label><span class="who">Пётр Чаадаев</span></div>
+        <span class="yrs">1794–1856</span>
+        <span class="why">Участник Бородина, друг Пушкина, автор «Философических писем», объявленный за них сумасшедшим по высочайшему повелению. Рядом, по его собственной воле, могила Авдотьи Норовой, которая любила его и умерла раньше.</span>
+      </div>
+      <div class="nm-cell" id="n7">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n7"><i></i></label><span class="who">Василий Ключевский</span></div>
+        <span class="yrs">1841–1911</span>
+        <span class="why">Тот, чей курс ты, скорее всего, читал. Лежит здесь же, среди героев собственных лекций.</span>
+      </div>
+      <div class="nm-cell" id="n8">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n8"><i></i></label><span class="who">Василий Львович Пушкин</span></div>
+        <span class="yrs">1766–1830</span>
+        <span class="why">Дядя поэта, сам стихотворец, тот самый, кто отвёз тринадцатилетнего племянника поступать в Лицей.</span>
+      </div>
+      <div class="nm-cell" id="n9">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n9"><i></i></label><span class="who">Александр Сумароков</span></div>
+        <span class="yrs">1717–1777</span>
+        <span class="why">Первый русский профессиональный драматург. Похоронен на Донском, хотя точное место могилы было утрачено и надгробие поставили позже.</span>
+      </div>
+      <div class="nm-cell" id="n10">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n10"><i></i></label><span class="who">Михаил Херасков</span></div>
+        <span class="yrs">1733–1807</span>
+        <span class="why">Автор «Россиады», русской эпической поэмы, которую в XIX веке проходили в школе, а в XX перестали читать совсем.</span>
+      </div>
+      <div class="nm-cell" id="n11">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n11"><i></i></label><span class="who">Владимир Одоевский</span></div>
+        <span class="yrs">1804–1869</span>
+        <span class="why">Философ, писатель, музыкальный критик, изобретатель. Последний в роду Рюриковичей по прямой линии.</span>
+      </div>
+      <div class="nm-cell" id="n12">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n12"><i></i></label><span class="who">Осип Бове</span></div>
+        <span class="yrs">1784–1834</span>
+        <span class="why">Главный архитектор восстановления Москвы после 1812 года. Театральная площадь, Манеж, Александровский сад, Триумфальные ворота.</span>
+      </div>
+      <div class="nm-cell" id="n13">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n13"><i></i></label><span class="who">Владимир Шервуд</span></div>
+        <span class="yrs">1832–1897</span>
+        <span class="why">Автор здания Исторического музея на Красной площади.</span>
+      </div>
+      <div class="nm-cell" id="n14">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n14"><i></i></label><span class="who">Василий Перов</span></div>
+        <span class="yrs">1834–1882</span>
+        <span class="why">«Тройка», «Проводы покойника», «Охотники на привале». Один из основателей передвижничества.</span>
+      </div>
+      <div class="nm-cell" id="n15">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n15"><i></i></label><span class="who">Николай Жуковский</span></div>
+        <span class="yrs">1847–1921</span>
+        <span class="why">Отец русской авиации. Умер в год, когда в стране почти не осталось самолётов.</span>
+      </div>
+      <div class="nm-cell" id="n16">
+        <div class="nm-top"><label class="tick"><input type="checkbox" class="nc" data-id="n16"><i></i></label><span class="who">Одиннадцать декабристов</span></div>
+        <span class="yrs">разные годы</span>
+        <span class="why">И около девяноста участников войны 1812 года. Военная Россия первой половины XIX века здесь представлена гуще, чем где-либо в Москве.</span>
+      </div>
+    </div>
+
+    <div class="alert">
+      <span class="lb">Как не потеряться</span>
+      <p>У входа обычно есть схема некрополя, а в церковной лавке продают путеводитель по монастырю. Если ищешь конкретную могилу и не находишь, спрашивай в лавке, там подскажут точнее любой карты. Территория действующего мужского монастыря: шорты не годятся, головной убор в храмах снять, съёмка на улице свободная, внутри лучше спросить.</p>
+    </div>
+  </section>
+
+  <section id="threads">
+    <div class="sh"><h2>Сюжеты дня</h2><span class="meta">для заметок</span></div>
+
+    <div class="thread">
+      <h3>Слепки и обломки</h3>
+      <p>ГМИИ задумывался Иваном Цветаевым как учебный музей слепков: студенты должны были видеть копии античности, не выезжая из Москвы. Ты выходишь из зала с гипсовыми копиями того, что цело, и через полтора часа стоишь у подлинных мраморных обломков того, чего больше нет. Оригинал уничтожен, копия сохранилась, обломок оригинала вмурован в стену монастыря. Три способа существования вещи, все три в один день.</p>
+    </div>
+
+    <div class="thread">
+      <h3>Четыреста метров и восемьдесят лет</h3>
+      <p>Храм Христа Спасителя стоит в четырёхстах метрах от Волхонки. Взорванный в 1931 году, отстроенный заново в 1990-е. Горельефы, которые Щусев вывез в Донской, в новый храм не вернули: там висят их копии. То есть подлинники остались в монастыре, а на историческом месте стоит новодел с новоделами на фасаде.</p>
+    </div>
+
+    <div class="thread">
+      <h3>Две царевны</h3>
+      <p>В 1680–90-е Софья Алексеевна перестраивала Новодевичий, а её сестра Екатерина Алексеевна в те же годы строила Большой собор Донского. Два главных московских монастыря получили нынешний вид почти одновременно, по воле двух сестёр Петра I, одну из которых он потом запрёт.</p>
+    </div>
+
+    <div class="thread">
+      <h3>Шервуд и Уваров</h3>
+      <p>Здесь лежит Владимир Шервуд, построивший Исторический музей. Алексей Уваров, который этот музей основал, лежит в Новодевичьем, где ты был в среду. Два человека, сделавшие ГИМ, разошлись по двум монастырским некрополям на разных концах города.</p>
+    </div>
+  </section>
+
+  <section id="kit">
+    <div class="sh"><h2>Что учесть</h2><span class="meta">отметь, когда сделал</span></div>
+    <div class="subprog"><span class="track"><i id="ktrack"></i></span><span id="ktext">0 из 9</span></div>
+
+    <div class="rows">
+      <div class="rowitem" id="k1">
+        <label class="tick"><input type="checkbox" class="kt" data-id="k1"><i></i></label>
+        <span class="rv"><b class="k">Вещи утром</b>Сдай багаж на ресепшен <b>до</b> отъезда в музей. Тогда в 16:55 ты просто забираешь сумку, а не собираешь чемодан. Это самая недооценённая экономия дня.</span>
+      </div>
+      <div class="rowitem" id="k2">
+        <label class="tick"><input type="checkbox" class="kt" data-id="k2"><i></i></label>
+        <span class="rv"><b class="k">Онлайн-регистрация</b>Зарегистрируйся на рейс с утра, до музея. Если летишь без багажа в трюм, это снимает всю нервозность вокруг времени в пути.</span>
+      </div>
+      <div class="rowitem" id="k3">
+        <label class="tick"><input type="checkbox" class="kt" data-id="k3"><i></i></label>
+        <span class="rv"><b class="k">Рейс сверить</b>Схема рассчитана на вылет <b>не раньше 20:30</b>. Если раньше, весь день сдвигается на час назад, и первым под нож идёт резерв внутри монастыря.</span>
+      </div>
+      <div class="rowitem" id="k4">
+        <label class="tick"><input type="checkbox" class="kt" data-id="k4"><i></i></label>
+        <span class="rv"><b class="k">Обед предупредить</b>Звонок в отель из такси, около 15:55. С сорока пятью минутами обед укладывается и без этого, но так надёжнее.</span>
+      </div>
+      <div class="rowitem" id="k5">
+        <label class="tick"><input type="checkbox" class="kt" data-id="k5"><i></i></label>
+        <span class="rv"><b class="k">Дресс-код</b>Донской — действующий мужской монастырь. Шорты не годятся, в храмах головной убор снять. Одевайся сразу так, чтобы потом не переодеваться перед аэропортом.</span>
+      </div>
+      <div class="rowitem" id="k6">
+        <label class="tick"><input type="checkbox" class="kt" data-id="k6"><i></i></label>
+        <span class="rv"><b class="k">Наличные</b>Немного мелких купюр на свечи и путеводитель в церковной лавке.</span>
+      </div>
+      <div class="rowitem" id="k7">
+        <label class="tick"><input type="checkbox" class="kt" data-id="k7"><i></i></label>
+        <span class="rv"><b class="k">Зонт</b>Конец августа, вероятен дождь. Некрополь — открытая площадка с гравийными дорожками. В дождь обход занимает не пятьдесят пять минут, а все шестьдесят пять, и резерв уходит целиком.</span>
+      </div>
+      <div class="rowitem" id="k8">
+        <label class="tick"><input type="checkbox" class="kt" data-id="k8"><i></i></label>
+        <span class="rv"><b class="k">Обувь</b>По территории монастыря и некрополя ты пройдёшь пару километров по неровному покрытию.</span>
+      </div>
+      <div class="rowitem" id="k9">
+        <label class="tick"><input type="checkbox" class="kt" data-id="k9"><i></i></label>
+        <span class="rv"><b class="k">Повербанк</b>День заканчивается в аэропорту с посадочным в телефоне, разряжаться нельзя. Эта страница работает офлайн, но телефон должен быть жив.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="planb">
+    <div class="sh"><h2>План Б</h2><span class="meta">если отстаёшь</span></div>
+    <div class="plan">
+      <div class="pl"><span class="k">+15 минут</span><span class="v">Снять резерв внутри монастыря и выйти к машине в 15:35, а не в 15:50. Обед тогда обычные тридцать пять минут.</span></div>
+      <div class="pl"><span class="k">+20 минут</span><span class="v">Обедать не в отеле, а рядом с Донским, на Шаболовке или Ленинском, сразу после монастыря. Тогда в отель заезжаешь только за вещами, на пятнадцать минут.</span></div>
+      <div class="pl"><span class="k">+15 минут</span><span class="v">Отказаться от осмотра интерьеров соборов и ограничиться внешним обходом плюс некрополем. Некрополь тут важнее интерьеров.</span></div>
+      <div class="pl"><span class="k">Не резать</span><span class="v">Горельефы Храма Христа Спасителя и восточную часть некрополя с могилами возвращённых. Ради них весь день и построен, а увидеть их больше нигде нельзя.</span></div>
+    </div>
+  </section>
+
+  <section id="src">
+    <div class="sh"><h2>Источники</h2><span class="meta">проверено 27 августа 2026</span></div>
+    <div class="srcs">
+      <a href="https://pushkinmuseum.art/museum/" target="_blank" rel="noopener">ГМИИ им. Пушкина: режим работы и здания</a> · <a href="https://donskoi.org/about-monastery/necropolis" target="_blank" rel="noopener">Некрополь Донского монастыря, официальный сайт</a> · <a href="https://sobory.ru/o/donskoy-monastyr-moskva" target="_blank" rel="noopener">Донской монастырь: история и ансамбль</a> · <a href="https://monasterium.ru/monastyri/svjatiny/nekropol-donskogo-monastyrya/" target="_blank" rel="noopener">Некрополь: история и захоронения</a> · <a href="https://www.sputnik8.com/ru/moscow/sights/donskoj-monastyr/info" target="_blank" rel="noopener">Режим работы и как добраться</a> · <a href="https://cr2.livejournal.com/914825.html" target="_blank" rel="noopener">Горельефы Храма Христа Спасителя в Донском</a>
+    </div>
+    <button class="reset" id="reset">Сбросить все отметки и заметки</button>
+  </section>
+
+  <footer>
+    <span>Донской перед вылетом · суббота, 29 августа 2026</span>
+    <span>13:30 → 17:05 · дедлайн жёсткий</span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = 'donskoy-den-2026-08-29';
+  var WALK_DATE = '2026-08-29';
+  var S = {c:{}, n:{}};
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); S.c = p.c || {}; S.n = p.n || {}; } } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+  function hhmm(d){ return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+  function toMin(t){ var a = t.split(':'); return (+a[0])*60 + (+a[1]); }
+  function fmt(min){ return String(Math.floor(min/60)).padStart(2,'0') + ':' + String(min%60).padStart(2,'0'); }
+  function plural(n, one, few, many){
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.btn.ya'), function(a){
+    a.href = 'https://yandex.ru/maps/213/moscow/?text=' + encodeURIComponent(a.dataset.q);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.btn.gis'), function(a){
+    a.href = 'https://2gis.ru/moscow/search/' + encodeURIComponent(a.dataset.q);
+  });
+
+  var boxes = document.querySelectorAll('input[type=checkbox][data-id]');
+  Array.prototype.forEach.call(boxes, function(b){
+    var id = b.dataset.id;
+    b.checked = !!S.c[id];
+    b.addEventListener('change', function(){
+      if (b.checked) { S.c[id] = { t: Date.now() }; } else { delete S.c[id]; }
+      save(); render();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('textarea[data-note]'), function(t){
+    var id = t.dataset.note;
+    if (S.n[id]) { t.value = S.n[id]; t.closest('details').open = true; }
+    t.addEventListener('input', function(){
+      if (t.value.trim()) { S.n[id] = t.value; } else { delete S.n[id]; }
+      save();
+    });
+  });
+
+  function fill(trackId, textId, sel){
+    var els = document.querySelectorAll(sel);
+    var total = els.length, done = 0;
+    Array.prototype.forEach.call(els, function(e){ if (e.checked) done++; });
+    var tr = document.getElementById(trackId);
+    if (tr) tr.style.width = (total ? Math.round(done/total*100) : 0) + '%';
+    var tx = document.getElementById(textId);
+    if (tx) tx.textContent = done + ' из ' + total;
+    return { done: done, total: total };
+  }
+
+  var stops = Array.prototype.map.call(document.querySelectorAll('.dcard[data-plan]'), function(el){
+    return { el: el, id: el.id, min: toMin(el.dataset.plan), name: el.querySelector('.ttl').textContent.trim() };
+  });
+
+  function render(){
+    Array.prototype.forEach.call(boxes, function(b){
+      var host = b.closest('.dcard') || b.closest('.bld') || b.closest('.nm-cell') || b.closest('.rowitem');
+      if (host) host.classList.toggle('done', b.checked);
+      var st = document.querySelector('[data-stamp="' + b.dataset.id + '"]');
+      if (st) st.textContent = (b.checked && S.c[b.dataset.id] && S.c[b.dataset.id].t) ? hhmm(new Date(S.c[b.dataset.id].t)) : '';
+    });
+
+    var r = fill('strack','stext','.st');
+    fill('btrack','btext','.bl');
+    fill('ntrack','ntext','.nc');
+    fill('ktrack','ktext','.kt');
+
+    var bt = document.getElementById('ptrack');
+    if (bt) bt.style.width = (r.total ? Math.round(r.done/r.total*100) : 0) + '%';
+    document.getElementById('ptext').textContent = r.done + '/' + r.total;
+
+    tick();
+  }
+
+  function tick(){
+    var d = new Date();
+    var nowMin = d.getHours()*60 + d.getMinutes();
+    document.getElementById('clock').textContent = hhmm(d);
+
+    var today = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    document.getElementById('rehearse').hidden = (today === WALK_DATE);
+
+    var cur = null, next = null;
+    for (var i = 0; i < stops.length; i++){
+      if (nowMin >= stops[i].min) cur = stops[i]; else { next = stops[i]; break; }
+    }
+    stops.forEach(function(s){ s.el.classList.remove('is-now'); });
+
+    var big = document.getElementById('nowStop');
+    var exp = document.getElementById('nowExp');
+    var pill = document.getElementById('status');
+
+    if (!cur){
+      var left = stops[0].min - nowMin;
+      big.textContent = 'До выхода ' + left + ' ' + plural(left,'минута','минуты','минут');
+      exp.textContent = 'Старт в 13:30 из ГМИИ, Волхонка, 12.';
+      pill.className = 'pill idle';
+      pill.textContent = 'ещё не вышли';
+    } else if (nowMin > stops[stops.length-1].min + 60){
+      big.textContent = 'День закрыт';
+      exp.textContent = 'Отметки и заметки сохранены — можно перечитать в самолёте.';
+      pill.className = 'pill idle';
+      pill.textContent = 'финиш';
+    } else {
+      cur.el.classList.add('is-now');
+      big.textContent = cur.name;
+      var tail = next ? ('Дальше в ' + fmt(next.min) + ' — ' + next.name + '.') : 'Последний пункт дня.';
+      exp.textContent = tail;
+
+      var drift = null, base = null;
+      for (var j = stops.length - 1; j >= 0; j--){
+        var rec = S.c[stops[j].id];
+        if (rec && rec.t){
+          var a = new Date(rec.t);
+          drift = (a.getHours()*60 + a.getMinutes()) - stops[j].min;
+          base = stops[j];
+          break;
+        }
+      }
+      if (drift === null){
+        pill.className = 'pill idle';
+        pill.textContent = 'отметь точку';
+      } else if (drift > 12){
+        pill.className = 'pill warn';
+        pill.textContent = '−' + drift + ' мин';
+        exp.textContent = tail + ' Отставание ' + drift + ' ' + plural(drift,'минута','минуты','минут') + ' от «' + base.name + '» — режь резерв в монастыре, 17:05 не двигается.';
+      } else if (drift > 3){
+        pill.className = 'pill warn';
+        pill.textContent = '−' + drift + ' мин';
+        exp.textContent = tail + ' Отставание ' + drift + ' ' + plural(drift,'минута','минуты','минут') + ', пока покрывается резервом.';
+      } else if (drift < -3){
+        pill.className = 'pill';
+        pill.textContent = '+' + Math.abs(drift) + ' мин';
+        exp.textContent = tail + ' Идёшь с опережением на ' + Math.abs(drift) + ' ' + plural(Math.abs(drift),'минуту','минуты','минут') + '.';
+      } else {
+        pill.className = 'pill';
+        pill.textContent = 'по графику';
+      }
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.mile'), function(m){
+      var mt = toMin(m.dataset.mt);
+      var s = m.querySelector('.ms');
+      if (nowMin >= mt){ m.classList.add('past'); s.textContent = 'прошло'; }
+      else {
+        m.classList.remove('past');
+        var left = mt - nowMin;
+        if (left >= 60){
+          var h = Math.floor(left/60), mm = left % 60;
+          s.textContent = 'через ' + h + ' ч' + (mm ? ' ' + mm + ' мин' : '');
+        } else {
+          s.textContent = 'через ' + left + ' мин';
+        }
+      }
+    });
+  }
+
+  var nb = document.getElementById('navbtn'), chips = document.getElementById('chips');
+  nb.addEventListener('click', function(){ chips.classList.toggle('open'); });
+  Array.prototype.forEach.call(chips.querySelectorAll('a'), function(a){
+    a.addEventListener('click', function(){ chips.classList.remove('open'); });
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if (confirm('Снять все галочки и стереть заметки?')){
+      S = {c:{}, n:{}}; save();
+      Array.prototype.forEach.call(boxes, function(b){ b.checked = false; });
+      Array.prototype.forEach.call(document.querySelectorAll('textarea[data-note]'), function(t){ t.value = ''; });
+      render();
+    }
+  });
+
+  render();
+  setInterval(tick, 20000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) tick(); });
+
+  var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && secure){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
